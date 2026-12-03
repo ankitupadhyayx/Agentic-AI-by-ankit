@@ -1,0 +1,28 @@
+[project]
+name = "researchpilot-backend"
+version = "0.1.0"
+description = "ResearchPilot backend modular monolith (Phase 1 foundation and input gateway)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.6,<3.0",
+    "sqlalchemy>=2.0,<2.1",
+    "alembic>=1.14,<2.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "httpx>=0.28,<1.0",
+    "google-genai>=1.0.0,<2.0",
+    "beautifulsoup4>=4.12,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.24,<2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]

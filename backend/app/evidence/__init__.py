@@ -1,0 +1,107 @@
+"""Phase 5 Evidence Intelligence, Citation Validation, Conflict Detection & Report Synthesis."""
+
+from app.evidence.citation_validator import CitationValidator
+from app.evidence.claim_extractor import ClaimExtractionOutput, ClaimExtractor, compute_claim_hash
+from app.evidence.claim_mapper import ClaimEvidenceMapper, ClaimMappingResult
+from app.evidence.collector import (
+    EvidenceCollector,
+    compute_quote_hash,
+    normalize_passage_for_dedup,
+    verify_quote_in_source,
+)
+from app.evidence.conflict_detector import ConflictDetector
+from app.evidence.coverage_analyzer import CoverageAnalyzer
+from app.evidence.exceptions import (
+    EvidenceError,
+    EvidenceNotFoundError,
+    EvidenceProcessingError,
+    ReportNotFoundError,
+    ReportValidationError,
+)
+from app.evidence.quality_assessor import EvidenceQualityAssessor
+from app.evidence.schemas import (
+    CitationValidationItem,
+    CitationValidationStatus,
+    CitationValidationSummary,
+    ClaimCategory,
+    ClaimEvidenceLinkSchema,
+    ClaimImportance,
+    ClaimRelationStance,
+    ClaimSupportStatus,
+    ConflictCategory,
+    ConflictResolutionStatus,
+    ConflictSeverity,
+    CoverageMetricsSummary,
+    EvidenceCollectionSummary,
+    EvidenceQualitySignal,
+    EvidenceRecordSchema,
+    EvidenceType,
+    EvidenceVerificationStatus,
+    ReportAnalysisSection,
+    ReportComparisonTable,
+    ReportConflictEntry,
+    ReportFinding,
+    ReportReference,
+    ReportStatus,
+    ResearchClaimSchema,
+    ResearchConflictSchema,
+    ResearchReportSchema,
+)
+from app.evidence.service import EvidenceIntelligenceService, Phase5PipelineResult
+from app.evidence.synthesizer import (
+    ReportSynthesisResult,
+    ReportSynthesisService,
+    render_report_markdown,
+)
+
+__all__ = [
+    "CitationValidationItem",
+    "CitationValidationStatus",
+    "CitationValidationSummary",
+    "CitationValidator",
+    "ClaimCategory",
+    "ClaimEvidenceLinkSchema",
+    "ClaimEvidenceMapper",
+    "ClaimExtractionOutput",
+    "ClaimExtractor",
+    "ClaimImportance",
+    "ClaimMappingResult",
+    "ClaimRelationStance",
+    "ClaimSupportStatus",
+    "ConflictCategory",
+    "ConflictDetector",
+    "ConflictResolutionStatus",
+    "ConflictSeverity",
+    "CoverageAnalyzer",
+    "CoverageMetricsSummary",
+    "EvidenceCollectionSummary",
+    "EvidenceCollector",
+    "EvidenceError",
+    "EvidenceIntelligenceService",
+    "EvidenceNotFoundError",
+    "EvidenceProcessingError",
+    "EvidenceQualityAssessor",
+    "EvidenceQualitySignal",
+    "EvidenceRecordSchema",
+    "EvidenceType",
+    "EvidenceVerificationStatus",
+    "Phase5PipelineResult",
+    "ReportAnalysisSection",
+    "ReportComparisonTable",
+    "ReportConflictEntry",
+    "ReportFinding",
+    "ReportNotFoundError",
+    "ReportReference",
+    "ReportStatus",
+    "ReportSynthesisResult",
+    "ReportSynthesisService",
+    "ReportValidationError",
+    "ResearchClaimSchema",
+    "ResearchConflictSchema",
+    "ResearchReportSchema",
+    "compute_claim_hash",
+    "compute_quote_hash",
+    "normalize_passage_for_dedup",
+    "render_report_markdown",
+    "verify_quote_in_source",
+]

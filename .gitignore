@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# Logs & OS artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
+1796108886679-intern.pdf
